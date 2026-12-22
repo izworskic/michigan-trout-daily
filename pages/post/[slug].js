@@ -57,7 +57,7 @@ export default function PostPage({ post, schema, description, related }) {
         <div className="article-date">{formatDate(post.date)}</div>
         <h1 className="article-title">{`${AUTHOR_NAME}: ${post.title}`}</h1>
         <div className="article-byline">
-          By <a href={AUTHOR_URL} target="_blank" rel="noopener">{AUTHOR_NAME}</a>
+          Published by <a href="https://michigantroutreport.com/chris-izworski/" rel="author">{AUTHOR_NAME}</a>
           &nbsp;&#183;&nbsp; Michigan Trout Daily
           &nbsp;&#183;&nbsp; <a href="https://michigantroutreport.com" target="_blank" rel="noopener">Live River Data</a>
         </div>
@@ -67,11 +67,11 @@ export default function PostPage({ post, schema, description, related }) {
           dangerouslySetInnerHTML={{ __html: content }}
         />
 
-        {/* Author Bio: a strong "Chris Izworski" entity signal */}
+        {/* Report context and the publisher’s role */}
         <div style={{ background: '#f7f7f5', padding: '24px', marginTop: '40px', borderLeft: '4px solid #1a5c3a' }}>
           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#1a5c3a', marginBottom: '10px' }}>About the Author</div>
           <div style={{ fontSize: '15px', color: '#444', lineHeight: 1.7 }}>
-            <a href={AUTHOR_URL} target="_blank" rel="noopener" style={{ color: '#1a5c3a', fontWeight: 600 }}>{AUTHOR_NAME}</a> is a Michigan angler and the founder of the <a href="https://michigantroutreport.com" target="_blank" rel="noopener">Michigan Trout Report</a>, which tracks live conditions for 110+ Michigan rivers. He publishes daily stream reports here at Michigan Trout Daily.
+            <a href={AUTHOR_URL}>{AUTHOR_NAME}</a> publishes Michigan Trout Daily from Bay City. This is a dated summary of available readings and forecasts. Check the <a href="https://michigantroutreport.com/">current river report</a> before setting out. The <a href="https://michigantroutreport.com/how-to-read-michigan-trout-water/">guide to reading Michigan water</a> explains what a gauge can tell you.
           </div>
         </div>
 
