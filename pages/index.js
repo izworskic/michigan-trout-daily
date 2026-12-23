@@ -2,6 +2,8 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { getPostSummaries, formatDate, siteSchema, SITE_URL, AUTHOR_NAME, AUTHOR_URL } from '../lib/seo';
 
+const toolImage = { url: "https://chrisizworski.com/assets/outdoor-journal/chris-izworski-riverbank-catch.webp", width: 1600, height: 1200, alt: "Chris Izworski fishing along a wooded riverbank" };
+
 const SEASON_NOTE = (() => {
   const m = new Date().getMonth() + 1;
   if (m <= 3)  return 'Early season: stoneflies and midges. Cold water.';
@@ -28,20 +30,28 @@ export default function Home({ posts }) {
         <link rel="canonical" href={SITE_URL} />
         <link rel="alternate" type="application/rss+xml" title="Michigan Trout Daily" href={`${SITE_URL}/feed.xml`} />
         <link rel="author" href={AUTHOR_URL} />
+        <meta name="robots" content="max-image-preview:large" />
+        <meta property="og:image:alt" content={toolImage.alt} />
+        <meta name="twitter:image:alt" content={toolImage.alt} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": "WebPage", url: SITE_URL,
+          primaryImageOfPage: { "@type": "ImageObject", url: toolImage.url, width: toolImage.width, height: toolImage.height, caption: toolImage.alt },
+          author: { "@id": "https://chrisizworski.com/#person" }
+        }) }} />
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:title" content={`Michigan Trout Daily by ${AUTHOR_NAME}`} />
         <meta property="og:description" content="One Michigan river, every morning. Live USGS conditions, what's hatching, and whether it's worth the drive." />
         <meta property="og:url" content={SITE_URL} />
         <meta property="og:site_name" content="Michigan Trout Daily" />
-        <meta property="og:image" content={`${SITE_URL}/og-image.png`} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:image" content={toolImage.url} />
+        <meta property="og:image:width" content={String(toolImage.width)} />
+        <meta property="og:image:height" content={String(toolImage.height)} />
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`Michigan Trout Daily by ${AUTHOR_NAME}`} />
         <meta name="twitter:description" content="One Michigan river, every morning. Live USGS conditions and hatch reports." />
-        <meta name="twitter:image" content={`${SITE_URL}/og-image.png`} />
+        <meta name="twitter:image" content={toolImage.url} />
         {/* Structured Data */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       </Head>
@@ -89,6 +99,11 @@ export default function Home({ posts }) {
               );
             })
           )}
+          <figure style={{maxWidth:480, width:"92%", margin:"2rem auto", fontSize:"0.9rem", lineHeight:1.5}}>
+        <img src={toolImage.url} width={1600} height={1200} loading="lazy" decoding="async"
+          style={{display:"block", width:"100%", height:"auto", borderRadius:8, marginBottom:8}} alt="Chris Izworski fishing along a wooded riverbank" />
+        <figcaption>Chris Izworski on the river. From his outdoor journal.</figcaption>
+      </figure>
         </main>
 
         <aside>
