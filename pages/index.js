@@ -33,7 +33,7 @@ export default function Home({ posts }) {
         <link rel="author" href={AUTHOR_URL} />
         <meta name="robots" content="max-image-preview:large" />
         <meta property="og:image:alt" content={toolImage.alt} />
-        <meta name="twitter:image:alt" content={toolImage.alt} />
+        <meta name="twitter:image:alt" content={"Chris Izworski fishing along a wooded riverbank"} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org", "@type": "WebPage", url: SITE_URL,
           primaryImageOfPage: { "@type": "ImageObject", url: toolImage.url, width: toolImage.width, height: toolImage.height, caption: toolImage.alt },
@@ -52,7 +52,7 @@ export default function Home({ posts }) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`Michigan Trout Daily by ${AUTHOR_NAME}`} />
         <meta name="twitter:description" content="One Michigan river, every morning. Live USGS conditions and hatch reports. By Chris Izworski." />
-        <meta name="twitter:image" content={toolImage.url} />
+        <meta name="twitter:image" content={"https://chrisizworski.com/assets/x-cards/michigan-trout-daily-d33ae372-chris-izworski.jpg"} />
         {/* Structured Data */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       </Head>
